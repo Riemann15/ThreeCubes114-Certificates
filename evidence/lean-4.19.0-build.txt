@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+ℹ [2/9] Built ThreeCubes114.Residues
+info: ././././ThreeCubes114/Residues.lean:102:0: 'ThreeCubes114.Residues.empty_implies_obstruction' depends on axioms: [propext, Quot.sound]
+info: ././././ThreeCubes114/Residues.lean:103:0: 'ThreeCubes114.Residues.first_exponents' does not depend on any axioms
+info: ././././ThreeCubes114/Residues.lean:104:0: 'ThreeCubes114.Residues.second_exponents' does not depend on any axioms
+info: ././././ThreeCubes114/Residues.lean:105:0: 'ThreeCubes114.Residues.no_compatible_of_mem' depends on axioms: [propext, Quot.sound]
+info: ././././ThreeCubes114/Residues.lean:106:0: 'ThreeCubes114.Residues.tangent_exclusion_of_bridge' depends on axioms: [propext, Quot.sound]
+ℹ [3/9] Built ThreeCubes114.Geometry
+info: ././././ThreeCubes114/Geometry.lean:55:0: 'ThreeCubes114.Geometry.cubic_direction_coefficients' does not depend on any axioms
+info: ././././ThreeCubes114/Geometry.lean:56:0: 'ThreeCubes114.Geometry.quadratic_direction_coefficients' does not depend on any axioms
+✔ [4/9] Built ThreeCubes114.CompactResidues
+ℹ [5/9] Built ThreeCubes114.CompactData
+info: ././././ThreeCubes114/CompactData.lean:1194:0: 'ThreeCubes114.Compact.unit_7_1009' does not depend on any axioms
+info: ././././ThreeCubes114/CompactData.lean:1195:0: 'ThreeCubes114.Compact.alpha_18416877859_second' does not depend on any axioms
+ℹ [6/9] Built ThreeCubes114.Sieve
+info: ././././ThreeCubes114/Sieve.lean:185:0: 'ThreeCubes114.Sieve.resultant_determinant' does not depend on any axioms
+info: ././././ThreeCubes114/Sieve.lean:186:0: 'ThreeCubes114.Sieve.local_29_2' does not depend on any axioms
+info: ././././ThreeCubes114/Sieve.lean:187:0: 'ThreeCubes114.Sieve.common_slope_checks' does not depend on any axioms
+info: ././././ThreeCubes114/Sieve.lean:188:0: 'ThreeCubes114.Sieve.sieve_counts' does not depend on any axioms
+info: ././././ThreeCubes114/Sieve.lean:189:0: 'ThreeCubes114.Sieve.sieve_candidates' does not depend on any axioms
+info: ././././ThreeCubes114/Sieve.lean:190:0: 'ThreeCubes114.Sieve.all_candidates_survive' does not depend on any axioms
+ℹ [7/9] Built ThreeCubes114.Bridge
+info: ././././ThreeCubes114/Bridge.lean:24:0: 'ThreeCubes114.candidate_rows_exact' does not depend on any axioms
+info: ././././ThreeCubes114/Bridge.lean:25:0: 'ThreeCubes114.every_survivor_has_obstruction' depends on axioms: [propext, Quot.sound]
+✔ [8/9] Built ThreeCubes114
+Build completed successfully.
+'replayed_rows_match' does not depend on any axioms
+'replayed_no_compatible' does not depend on any axioms

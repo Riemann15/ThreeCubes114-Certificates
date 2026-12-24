@@ -1,0 +1,6 @@
+name = "ThreeCubes114Certificates"
+version = "0.1.0"
+defaultTargets = ["ThreeCubes114"]
+
+[[lean_lib]]
+name = "ThreeCubes114"

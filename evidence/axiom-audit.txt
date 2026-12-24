@@ -1,0 +1,54 @@
+'ThreeCubes114.Geometry.lattice_direction' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Geometry.cubic_direction_coefficients' does not depend on any axioms
+'ThreeCubes114.Geometry.quadratic_direction_coefficients' does not depend on any axioms
+'ThreeCubes114.Sieve.resultant_determinant' does not depend on any axioms
+'ThreeCubes114.Sieve.factor_trial_checks' does not depend on any axioms
+'ThreeCubes114.Sieve.common_slope_checks' does not depend on any axioms
+'ThreeCubes114.Sieve.local_2_0' does not depend on any axioms
+'ThreeCubes114.Sieve.local_2_1' does not depend on any axioms
+'ThreeCubes114.Sieve.local_2_2' does not depend on any axioms
+'ThreeCubes114.Sieve.local_2_3' does not depend on any axioms
+'ThreeCubes114.Sieve.local_3_0' does not depend on any axioms
+'ThreeCubes114.Sieve.local_7_0' does not depend on any axioms
+'ThreeCubes114.Sieve.local_19_0' does not depend on any axioms
+'ThreeCubes114.Sieve.local_19_1' does not depend on any axioms
+'ThreeCubes114.Sieve.local_19_2' does not depend on any axioms
+'ThreeCubes114.Sieve.local_29_0' does not depend on any axioms
+'ThreeCubes114.Sieve.local_29_1' does not depend on any axioms
+'ThreeCubes114.Sieve.local_29_2' does not depend on any axioms
+'ThreeCubes114.Sieve.sieve_counts' does not depend on any axioms
+'ThreeCubes114.Sieve.sieve_candidates' does not depend on any axioms
+'ThreeCubes114.Sieve.all_candidates_survive' does not depend on any axioms
+'ThreeCubes114.Compact.irreducible_cubic_mod41_no_root' does not depend on any axioms
+'ThreeCubes114.Compact.unit_7_1009' does not depend on any axioms
+'ThreeCubes114.Compact.unit_7_1051' does not depend on any axioms
+'ThreeCubes114.Compact.unit_3_1009' does not depend on any axioms
+'ThreeCubes114.Compact.unit_3_1021' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_1349_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_1349_second' does not depend on any axioms
+'ThreeCubes114.Residues.no1349' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Compact.alpha_1161323_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_1161323_second' does not depend on any axioms
+'ThreeCubes114.Residues.no1161323' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Compact.alpha_5138999_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_5138999_second' does not depend on any axioms
+'ThreeCubes114.Residues.no5138999' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Compact.alpha_82453933_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_82453933_second' does not depend on any axioms
+'ThreeCubes114.Residues.no82453933' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Compact.alpha_192575161_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_192575161_second' does not depend on any axioms
+'ThreeCubes114.Residues.no192575161' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Compact.alpha_364868929_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_364868929_second' does not depend on any axioms
+'ThreeCubes114.Residues.no364868929' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Compact.alpha_13672836431_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_13672836431_second' does not depend on any axioms
+'ThreeCubes114.Residues.no13672836431' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Compact.alpha_18416877859_first' does not depend on any axioms
+'ThreeCubes114.Compact.alpha_18416877859_second' does not depend on any axioms
+'ThreeCubes114.Residues.no18416877859' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Residues.empty_implies_obstruction' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Residues.no_compatible_of_mem' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.Residues.tangent_exclusion_of_bridge' depends on axioms: [propext, Quot.sound]
+'ThreeCubes114.every_survivor_has_obstruction' depends on axioms: [propext, Quot.sound]

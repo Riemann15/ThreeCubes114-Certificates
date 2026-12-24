@@ -1,0 +1,48 @@
+name: Verify certificates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check committed Lean data against compact certificate
+        run: |
+          python3 tests/generate_compact_lean.py --check
+          python3 -m unittest discover -s tests -v
+      - name: Build Lean certificates
+        uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: false
+      - name: Audit Lean axioms
+        run: |
+          set -euo pipefail
+          lake env lean tests/Audit.lean | tee axioms.log
+          python3 tests/check_axioms.py axioms.log
+      - name: Install PARI/GP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pari-gp
+          gp --version
+      - name: Replay compact ideal identities (no class-group discovery)
+        run: |
+          set -euo pipefail
+          gp -q -s 536870912 pari/verify.gp 2>&1 | tee pari-verification.log
+          python3 tests/check_transcript.py pari-verification.log --emit-lean ReplayedResidues.lean
+      - name: Check the actual replayed residue data in Lean
+        run: lake env lean ReplayedResidues.lean
+      - name: Upload verification log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pari-verification-log
+          path: pari-verification.log
+          if-no-files-found: ignore

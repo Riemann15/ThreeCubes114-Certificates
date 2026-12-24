@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this computational certificate, please cite the repository."
+title: "Three cubes 114: a tangent-plane certificate"
+authors:
+  - family-names: Zeraoulia
+    given-names: Rafik
+version: 0.1.0
+abstract: "AI-assisted hybrid Lean 4 and PARI/GP certificate of a height-independent tangent-plane exclusion for the sum of three cubes equation at 114. Not a global resolution of the equation."

@@ -1,0 +1,8 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+pari-verification.log
+ReplayedResidues.lean
+__pycache__/
+axioms.log
