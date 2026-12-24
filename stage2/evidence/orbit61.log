@@ -1,0 +1,5 @@
+✔ [2/3] Built Stage2.Common
+ℹ [3/3] Built Stage2.Orbit61
+info: ././././Stage2/Orbit61.lean:74:0: 'Stage2.Orbit61.orbit_0' does not depend on any axioms
+info: ././././Stage2/Orbit61.lean:75:0: 'Stage2.Orbit61.witness_coverage' does not depend on any axioms
+Build completed successfully.

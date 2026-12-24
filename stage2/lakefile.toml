@@ -1,0 +1,6 @@
+name = "ThreeCubes114Expansion"
+version = "0.1.0"
+moreLeanArgs = ["-s", "65536"]
+defaultTargets = ["Stage2"]
+[[lean_lib]]
+name = "Stage2"

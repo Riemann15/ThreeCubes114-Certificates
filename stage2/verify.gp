@@ -1,0 +1,41 @@
+\\ Exact checker. No bnf, class groups or assumptions about GRH.
+default(factor_proven,1);
+must(c,msg)={if(!c,error(msg));};
+unpack(C)={matrix(#C,2,i,j,if(j==1,Mod(C[i][1]+C[i][2]*x+C[i][3]*x^2,Q),C[i][4]))};
+factor_cached(N,z)={my(k=Str(z),V,W);if(mapisdefined(cache,k,&W),return(W));V=idealfactor(N,z);W=vector(matsize(V)[1],j,[Str(idealhnf(N,V[j,1])),V[j,2]]);mapput(cache,k,W);return(W)};
+icheck(N,F,H)={my(L=List(),V,C,s=0);for(i=1,matsize(F)[1],V=factor_cached(N,F[i,1]);for(j=1,#V,listput(L,[V[j][1],F[i,2]*V[j][2]])));V=idealfactor(N,H);for(j=1,matsize(V)[1],listput(L,[Str(idealhnf(N,V[j,1])),-V[j,2]]));C=vecsort(Vec(L),1);for(i=1,#C,s+=C[i][2];if(i==#C||C[i][1]!=C[i+1][1],if(s!=0,return(0));s=0));return(1)};
+ev(C,t)={my(z=0);for(i=1,#C,z=z*t+C[i]);return(z)};
+residue(C,r,p)={my(z=Mod(1,p),v);for(i=1,#C,v=Mod(C[i][1]+C[i][2]*r+C[i][3]*r^2,p);must(v!=0,"zero compact factor");z*=v^(C[i][4]%(p-1)));return(lift(z))};
+verify()={
+  my(N=nfinit(Q),A=FC[1],U=unpack(Udata),J,H,F,p,t,s,ip,R,rr,tt,uu,aa,un,fac,c,z);
+  cache=Map();
+  must(N.disc==disc&&N.sign==[1,1],"field");
+  must(th^3+FC[2]*th^2+A*FC[3]*th+A^2*FC[4]==0,"theta polynomial");
+  must(polisirreducible(x^3+FC[2]*x^2+A*FC[3]*x+A^2*FC[4]),"theta irreducible");
+  J=idealhnf(N,A,th);must(idealnorm(N,J)==A^2,"base norm");
+  for(j=1,#PP,p=PP[j][1];s=PP[j][2];t=PP[j][3];must(isprime(p)&&gcd(A,p)==1&&Mod(A*t,p)==Mod(s,p),"slope prime");
+    must(ev(FC,Mod(t,p))==0&&ev(GC,Mod(t,p))==0,"common slope");
+    must(sum(k=0,p-1,ev(FC,Mod(k,p))==0&&ev(GC,Mod(k,p))==0)==1,"unique common slope");
+    must(idealnorm(N,idealhnf(N,p,th-s))==p,"prime norm"));
+  must(#Fdata==#D&&#W==#D,"coverage");
+  must(icheck(N,U,1),"unit identity");print("UNIT_OK ",q);
+  for(i=1,#D,
+    H=J;R=1;for(j=1,#PP,if(D[i]%PP[j][1]==0,ip=idealhnf(N,PP[j][1],th-PP[j][2]);H=idealmul(N,H,ip);R*=PP[j][1]));
+    must(R==D[i]&&gcd(D[i],A)==1&&idealnorm(N,H)==A^2*D[i],"candidate norm");
+    F=unpack(Fdata[i]);must(icheck(N,F,H),"principal ideal identity");print("IDEAL_OK ",q," ",D[i]);
+    must(W[i][1]==D[i],"witness label");p=W[i][2];rr=W[i][3];tt=W[i][4];uu=W[i][5];un=W[i][6];aa=W[i][7];fac=W[i][8];
+    must(isprime(p)&&#Set(rr)==3&&#Set(tt)==3,"witness roots");
+    must(vector(3,j,subst(Q,x,Mod(rr[j],p)))==[Mod(0,p),Mod(0,p),Mod(0,p)],"root eval");
+    must(vector(3,j,lift(Mod(subst(lift(th),x,rr[j]),p)))==tt,"theta eval");
+    z=vector(3,j,residue(Udata,rr[j],p));must(lift(Mod(prod(j=1,3,z[j]),p))==un&&(un==1||un==p-1),"norm sign");
+    must(vector(3,j,lift(Mod(un*z[j],p)))==uu&&vector(3,j,residue(Fdata[i],rr[j],p))==aa,"compact residues");
+    must(fac==Vec(factor(p-1)[,1]),"order factors");
+    must(lcm(vector(3,j,znorder(Mod(uu[j],p))))==p-1,"unit order");
+    c=[tt[2]-tt[3],tt[3]-tt[1],tt[1]-tt[2]];
+    must(sum(k=0,p-2,sum(j=1,3,Mod(c[j]*aa[j],p)*Mod(uu[j],p)^k)==0)==0,"unit orbit excluded");
+    print("ORBIT_OK ",q," ",D[i]," ",p);
+  );print("STAGE2_ALL_OK ",q);
+};
+read("data61.gp");verify();
+read("data97.gp");verify();
+quit();

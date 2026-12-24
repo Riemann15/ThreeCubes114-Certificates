@@ -1,0 +1,18 @@
+ℹ [3/8] Replayed Stage2.Sieve61
+info: ././././Stage2/Sieve61.lean:22:0: 'Stage2.Sieve61.sieve_exact' does not depend on any axioms
+info: ././././Stage2/Sieve61.lean:23:0: 'Stage2.Sieve61.geometry_check' depends on axioms: [propext]
+ℹ [4/8] Replayed Stage2.Sieve97
+info: ././././Stage2/Sieve97.lean:22:0: 'Stage2.Sieve97.sieve_exact' does not depend on any axioms
+info: ././././Stage2/Sieve97.lean:23:0: 'Stage2.Sieve97.geometry_check' depends on axioms: [propext]
+ℹ [5/8] Built Stage2.Orbit61
+info: ././././Stage2/Orbit61.lean:78:0: 'Stage2.Orbit61.all_orbits' depends on axioms: [propext]
+info: ././././Stage2/Orbit61.lean:79:0: 'Stage2.Orbit61.all_fields' depends on axioms: [propext]
+info: ././././Stage2/Orbit61.lean:80:0: 'Stage2.Orbit61.witness_coverage' does not depend on any axioms
+ℹ [6/8] Built Stage2.Orbit97
+info: ././././Stage2/Orbit97.lean:69:0: 'Stage2.Orbit97.all_orbits' depends on axioms: [propext]
+info: ././././Stage2/Orbit97.lean:70:0: 'Stage2.Orbit97.all_fields' depends on axioms: [propext]
+info: ././././Stage2/Orbit97.lean:71:0: 'Stage2.Orbit97.witness_coverage' does not depend on any axioms
+ℹ [7/8] Built Stage2
+info: ././././Stage2.lean:9:0: 'Stage2.coverage61' does not depend on any axioms
+info: ././././Stage2.lean:10:0: 'Stage2.coverage97' does not depend on any axioms
+Build completed successfully.

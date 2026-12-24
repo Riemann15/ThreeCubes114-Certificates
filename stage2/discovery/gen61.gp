@@ -1,0 +1,17 @@
+default(parisizemax, 1073741824);
+A=304224;B=-1457504;C=-1870586;D0=-1510443;
+T=x^3+B*x^2+A*C*x+A^2*D0;
+print("BEGIN ",61," ",T);
+R=polredbest(T,1);print("REDUCED ",R);
+Q=R[1];th=R[2];N=nfinit(Q);
+print("FIELD ",N.disc," ",N.sign);
+print("START_BNF");
+K=bnfinit(Q,1);print("CLASS ",K.no," ",K.cyc," ",K.reg);
+D=[17, 143497, 743417, 1286281, 6025211, 405603629, 565489747, 1339645787, 1946143153, 6275182897, 40345631567, 50858806051, 855585987211, 2026884075731, 4773298954427, 17737213709429, 143755732181807, 7222001318048051, 13492040796793639, 4357929177364345397, 20413457725548775807];
+PP=[[17, 11, 5], [19, 7, 3], [23, 6, 2], [89, 1, 85], [367, 363, 232], [8353, 4773, 3401], [65011, 29601, 58256], [67699, 40228, 3679]];
+J=idealhnf(K,A,th);print("BASE_NORM ",idealnorm(K,J));
+HH=vector(#D);for(i=1,#D,H=J;for(j=1,#PP,if(D[i]%PP[j][1]==0,ip=idealhnf(K,PP[j][1],th-PP[j][2]);if(idealnorm(K,ip)!=PP[j][1],error("prime norm"));H=idealmul(K,H,ip)));HH[i]=H;print("DCLASS ",D[i]," ",idealnorm(K,H)," ",bnfisprincipal(K,H,0)));
+pack(N,F)={vector(matsize(F)[1],i,my(g=lift(nfbasistoalg(N,F[i,1])));[polcoef(g,0),polcoef(g,1),polcoef(g,2),F[i,2]])};
+U=bnfunits(K)[1][1];print("UNIT_FACTORS ",matsize(U));print("UNIT_DATA ",pack(K,U));
+for(i=1,#D,cl=bnfisprincipal(K,HH[i],0);ex=if(cl==[0]~,1,3);print("GEN ",D[i]," ",ex);rr=bnfisprincipal(K,idealpow(K,HH[i],ex),5);if(rr[1]!=[0]~,error("principal power"));print("FACTORS ",D[i]," ",ex," ",pack(K,rr[2])));
+print("DONE");quit();

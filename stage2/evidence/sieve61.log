@@ -1,0 +1,5 @@
+✔ [2/3] Built Stage2.Common
+ℹ [3/3] Built Stage2.Sieve61
+info: ././././Stage2/Sieve61.lean:22:0: 'Stage2.Sieve61.sieve_exact' does not depend on any axioms
+info: ././././Stage2/Sieve61.lean:23:0: 'Stage2.Sieve61.geometry_check' depends on axioms: [propext]
+Build completed successfully.

@@ -1,0 +1,32 @@
+name: Verify stage 2 certificates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: false
+          lake-package-directory: stage2
+      - name: Install PARI
+        run: sudo apt-get update && sudo apt-get install -y pari-gp
+      - name: Replay exact ideals and residues
+        working-directory: stage2
+        run: |
+          set -euo pipefail
+          gp -q -s 536870912 verify.gp 2>&1 | tee replay.log
+          python3 check_transcript.py replay.log
+          python3 check_compact.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-replay-log
+          path: stage2/replay.log
+          if-no-files-found: ignore
